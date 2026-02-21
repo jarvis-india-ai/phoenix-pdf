@@ -1,7 +1,5 @@
 use anyhow::{Result, Context};
-use lopdf::{Document, Object, ObjectId, Dictionary};
-use std::collections::BTreeMap;
-use std::io::Cursor;
+use lopdf::{Document, Object};
 
 // Pure Rust implementation (Core)
 
@@ -12,7 +10,7 @@ pub fn rotate_pdf_core(bytes: &[u8], degrees: i32) -> Result<Vec<u8>> {
         return Err(anyhow::anyhow!("Rotation must be a multiple of 90"));
     }
 
-    for (page_id, page_object_id) in doc.get_pages() {
+    for (_page_id, page_object_id) in doc.get_pages() {
         let page_dict = doc.get_object_mut(page_object_id)
             .context("Failed to get page object")?
             .as_dict_mut()
@@ -32,7 +30,7 @@ pub fn rotate_pdf_core(bytes: &[u8], degrees: i32) -> Result<Vec<u8>> {
 }
 
 pub fn split_pdf_core(bytes: &[u8], split_at_page: usize) -> Result<(Vec<u8>, Vec<u8>)> {
-    let doc = Document::load_mem(bytes).context("Failed to load PDF")?;
+    let mut doc = Document::load_mem(bytes).context("Failed to load PDF")?;
     let total_pages = doc.get_pages().len();
 
     if split_at_page == 0 || split_at_page >= total_pages {
