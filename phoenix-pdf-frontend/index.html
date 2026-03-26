@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix PDF Manipulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Phoenix PDF Manipulator</h1>
+
+        <div class="upload-section">
+            <input type="file" id="pdfUpload" accept=".pdf">
+            <label for="pdfUpload" class="upload-button">Upload PDF</label>
+            <span id="fileName">No file chosen</span>
+        </div>
+
+        <div class="manipulation-section">
+            <h2>Manipulation Options</h2>
+            <div class="options-grid">
+                <button id="rotatePdf">Rotate PDF</button>
+                <button id="splitPdf">Split PDF</button>
+                <button id="mergePdf">Merge PDFs</button>
+            </div>
+            <div id="manipulationDetails" class="hidden">
+                <!-- Details for specific operations will appear here -->
+            </div>
+        </div>
+
+        <div class="output-section">
+            <h2>Status / Output</h2>
+            <p id="statusMessage">Ready to process...</p>
+            <div id="outputArea">
+                <!-- Processed PDF or preview will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
